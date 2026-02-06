@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>No Bugs, Only Love 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 32px;
+      border-radius: 22px;
+      text-align: center;
+      width: 360px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 15px;
+      margin: 8px 0;
+    }
+
+    .hint {
+      font-style: italic;
+      color: #888;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    button {
+      padding: 12px 24px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+      color: #444;
+      position: absolute;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- First Slide -->
+  <div class="card" id="card">
+    <h1>Hi Babydoll 💕</h1>
+
+    <p>Can you help me fix this unresolved bug…</p>
+    <p><strong>and sign up for extra classes with me? 😜💻</strong></p>
+
+    <p class="hint">*Hint: option nahi hain tere paas*</p>
+
+    <button class="yes" onclick="sayYes()">no bugs, only love 💖</button>
+  </div>
+
+  <!-- No Button -->
+  <button class="no" id="noBtn">No 🙈</button>
+
+  <!-- Answer Slide -->
+  <div class="card hidden" id="yesCard">
+    <h1>Yaaayyy 💘</h1>
+    <p><strong>Can’t wait to see you in Seattle 😘</strong></p>
+    <p>Yours,<br><strong>Tamatar ☺️</strong></p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    function moveNoButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Initial position
+    moveNoButton();
+
+    // Escape when hovered
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+    // If somehow clicked
+    noBtn.addEventListener("click", () => {
+      alert("❌ Option nahi hain tere paas 😌");
+      moveNoButton();
+    });
+
+    function sayYes() {
+      document.getElementById("card").classList.add("hidden");
+      noBtn.style.display = "none";
+      document.getElementById("yesCard").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
